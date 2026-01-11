@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", "sans-serif";
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@layer utilities {
+  /* Modern Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full border-transparent bg-clip-content;
+    border-width: 2px;
+    border-style: solid;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+ 
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Fix for Tailwind Typography interfering with GFM Task Lists */
+  .prose ul > li:has(input[type="checkbox"]),
+  .prose ul > li.task-list-item {
+    list-style-type: none;
+    padding-left: 0;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .prose ul > li:has(input[type="checkbox"])::marker,
+  .prose ul > li.task-list-item::marker {
+    content: none;
+  }
+
+  .prose ul > li:has(input[type="checkbox"]) > input[type="checkbox"],
+  .prose ul > li.task-list-item > input[type="checkbox"] {
+    margin-top: 0.35rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+}
+
+/* Notion-like Slash Command Menu (Global Overrides) */
+.cm-tooltip.cm-tooltip-autocomplete {
+  @apply rounded-xl border border-slate-200/60 bg-white/95 backdrop-blur-sm shadow-2xl overflow-hidden;
+  min-width: 300px;
+  animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top left;
+  z-index: 9999 !important;
+}
+
+.cm-tooltip.cm-tooltip-autocomplete > ul {
+  @apply p-2 max-h-[360px] overflow-y-auto;
+  font-family: var(--font-sans) !important;
+}
+
+.cm-tooltip.cm-tooltip-autocomplete > ul > li {
+  @apply rounded-lg px-3 py-2.5 flex items-center gap-3 cursor-pointer transition-all duration-75 mx-1 my-0.5;
+  @apply text-slate-600;
+}
+
+.cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected="true"] {
+  @apply bg-slate-100 text-slate-900 translate-x-1;
+}
+
+.cm-completionIcon {
+  @apply size-5 mr-0 opacity-70;
+}
+
+.cm-completionIcon-keyword { @apply text-orange-500; }
+.cm-completionIcon-variable { @apply text-emerald-500; }
+.cm-completionIcon-type { @apply text-blue-500; }
+.cm-completionIcon-function { @apply text-indigo-500; }
+.cm-completionIcon-class { @apply text-purple-500; }
+.cm-completionIcon-text { @apply text-slate-500; }
+.cm-completionIcon-interface { @apply text-slate-400; }
+.cm-completionIcon-constant { @apply text-pink-500; }
+
+.cm-completionLabel {
+  @apply font-medium text-sm flex-1;
+}
+
+.cm-completionDetail {
+  @apply text-[11px] text-slate-400 ml-2 font-normal opacity-60;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

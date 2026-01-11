@@ -1,0 +1,21 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "enables the default permissions",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "shell:allow-open",
+    "fs:default",
+    "fs:allow-write-text-file",
+    "fs:allow-read-text-file",
+    "fs:allow-exists",
+    "dialog:default",
+    {
+      "identifier": "fs:scope",
+      "allow": ["$HOME/**", "$DESKTOP/**", "$DOCUMENTS/**", "$DOWNLOADS/**", "**"]
+    }
+  ]
+}
